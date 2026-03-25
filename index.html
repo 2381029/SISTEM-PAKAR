@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Pakar Matic-AI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        display: flex;
+        min-height: 100vh;
+        background-color: #f8f9fa;
+      }
+
+      /* Sidebar Design */
+      .sidebar {
+        width: 250px;
+        background-color: #1e293b;
+        color: white;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .sidebar h1 {
+        font-size: 20px;
+        margin-bottom: 30px;
+        color: #38bdf8;
+        text-align: center;
+      }
+      .nav-item {
+        padding: 12px 15px;
+        margin: 5px 0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        color: #cbd5e1;
+        text-decoration: none;
+        display: block;
+      }
+      .nav-item:hover {
+        background-color: #334155;
+        color: white;
+      }
+      .nav-item.active {
+        background-color: #0ea5e9;
+        color: white;
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        padding: 40px;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+      .btn-login {
+        background-color: #0ea5e9;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* Card System Pakar */
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        max-width: 600px;
+        margin: auto;
+        border: 1px solid #e2e8f0;
+      }
+      .gejala-item {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .gejala-item input {
+        margin-right: 15px;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      .btn-diagnosa {
+        width: 100%;
+        background-color: #10b981;
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 25px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .btn-diagnosa:hover {
+        background-color: #059669;
+      }
+
+      /* Result Box */
+      #result-box {
+        margin-top: 25px;
+        padding: 20px;
+        border-radius: 8px;
+        display: none;
+        border-left: 6px solid #10b981;
+        background-color: #ecfdf5;
+      }
+      .result-title {
+        font-weight: 600;
+        color: #065f46;
+        margin-bottom: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h1>🔧 Matic-AI</h1>
+      <a href="#" class="nav-item active">🏠 Home</a>
+      <a href="#" class="nav-item">📋 Riwayat Diagnosa</a>
+      <a href="#" class="nav-item">📚 Panduan Buku</a>
+      <a href="#" class="nav-item">⚙️ Pengaturan</a>
+    </div>
+
+    <div class="main-content">
+      <div class="header">
+        <h2>Dashboard Diagnosa</h2>
+        <button class="btn-login" onclick="alert('Fungsi Login Belum Aktif')">
+          Login Admin
+        </button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 10px">Cek Kerusakan Motor</h3>
+        <p style="color: #64748b; font-size: 14px; margin-bottom: 20px">
+          Pilih gejala yang dialami sesuai Case Study Bab 8:
+        </p>
+
+        <div id="gejala-list">
+          <div class="gejala-item">
+            <input type="checkbox" id="g01" />
+            <span>Mesin tidak mau hidup (G01)</span>
+          </div>
+          <div class="gejala-item">
+            <input type="checkbox" id="g02" />
+            <span>Busi tidak memercikkan api (G02)</span>
+          </div>
+          <div class="gejala-item">
+            <input type="checkbox" id="g03" />
+            <span>Mesin sering mati mendadak (G03)</span>
+          </div>
+          <div class="gejala-item">
+            <input type="checkbox" id="g04" />
+            <span>Tenaga motor berkurang (G04)</span>
+          </div>
+          <div class="gejala-item">
+            <input type="checkbox" id="g05" />
+            <span>Knalpot berasap putih (G05)</span>
+          </div>
+          <div class="gejala-item">
+            <input type="checkbox" id="g06" />
+            <span>Suara mesin kasar (G06)</span>
+          </div>
+        </div>
+
+        <button class="btn-diagnosa" onclick="jalankanDiagnosa()">
+          Mulai Diagnosa
+        </button>
+
+        <div id="result-box">
+          <p class="result-title">Hasil Analisis:</p>
+          <p id="result-text" style="color: #047857"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function jalankanDiagnosa() {
+        // Logika Forward Chaining yang sama dengan versi C++
+        let g01 = document.getElementById("g01").checked;
+        let g02 = document.getElementById("g02").checked;
+        let g03 = document.getElementById("g03").checked;
+        let g04 = document.getElementById("g04").checked;
+        let g05 = document.getElementById("g05").checked;
+        let g06 = document.getElementById("g06").checked;
+
+        let hasil =
+          "Gejala yang Anda pilih belum cukup untuk mendiagnosa kerusakan secara spesifik. Silakan cek komponen lain.";
+
+        if (g01 && g02) {
+          hasil =
+            "<b>[K01] Kerusakan Sistem Kelistrikan.</b><br>Solusi: Segera ganti busi atau cek koil kelistrikan motor Anda.";
+        } else if (g03 && g04) {
+          hasil =
+            "<b>[K02] Masalah Sistem Injeksi/Bahan Bakar.</b><br>Solusi: Lakukan pembersihan pada Throttle Body atau cek filter bensin.";
+        } else if (g05 && g06) {
+          hasil =
+            "<b>[K03] Keausan Ring Piston.</b><br>Solusi: Mesin membutuhkan perawatan besar (Turun Mesin) untuk mengganti komponen dalam.";
+        }
+
+        document.getElementById("result-text").innerHTML = hasil;
+        document.getElementById("result-box").style.display = "block";
+      }
+    </script>
+  </body>
+</html>
